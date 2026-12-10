@@ -14,7 +14,7 @@ When the user invokes this skill (e.g., `/log-win <case_number>` or asks to reco
 
 1. **Gather Context:**
    - If a case number is provided, use the `mcp_redhat-hydra_fetch_case_info` and `mcp_redhat-hydra_fetch_case_comments` tools to read the case.
-   - Identify the core technical problem, the specific actions the engineer took, the customer name (infer from domains/emails/case data if possible), and the business/customer impact.
+   - Identify the core technical problem, the specific actions the engineer took, the Account Name (extract the explicit Account Name from the case metadata, ensuring you do NOT use the individual Contact Name), and the business/customer impact.
 
 2. **Map to Red Hat Support IDP Guidelines (Internal Context):**
    Evaluate the case to understand the technical depth (Technical Expertise, Critical Escalation Management, Operational Excellence, etc.) so you can emphasize these qualities in your drafted text.
@@ -26,7 +26,7 @@ When the user invokes this skill (e.g., `/log-win <case_number>` or asks to reco
    - **Result:** What was the outcome? (Include JIRA IDs, KCS IDs, or exact resolution).
    
    **Format Requirement:** The final entry MUST be on a single line (no line breaks) and MUST use the following pipe-delimited format exactly:
-   `[CaseNumber] | [CustomerName] | [Detailed STAR Method Description]`
+   `[CaseNumber] | [AccountName] | [Detailed STAR Method Description]`
 
 4. **Log to the Tracker File:**
    - Target file: `~/Quarterly_Achievements.md`
